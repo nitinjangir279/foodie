@@ -1,0 +1,23 @@
+.bubbles span {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.4;
+  animation: float 12s infinite;
+}
+
+.bubble-1 { width: 40px; height: 40px; background: #ff6f91; left: 10%; animation-duration: 14s; }
+.bubble-2 { width: 50px; height: 50px; background: #ffc75f; left: 25%; animation-duration: 16s; }
+.bubble-3 { width: 60px; height: 60px; background: #f9f871; left: 40%; animation-duration: 18s; }
+.bubble-4 { width: 35px; height: 35px; background: #845ec2; left: 55%; animation-duration: 15s; }
+.bubble-5 { width: 45px; height: 45px; background: #4d908e; left: 70%; animation-duration: 17s; }
+.bubble-6 { width: 30px; height: 30px; background: #ff9671; left: 80%; animation-duration: 13s; }
+.bubble-7 { width: 50px; height: 50px; background: #00c9a7; left: 15%; animation-duration: 16s; }
+.bubble-8 { width: 40px; height: 40px; background: #c34a36; left: 35%; animation-duration: 14s; }
+.bubble-9 { width: 55px; height: 55px; background: #f6d365; left: 50%; animation-duration: 18s; }
+.bubble-10 { width: 25px; height: 25px; background: #ff6f61; left: 65%; animation-duration: 12s; }
+
+@keyframes float {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0.3; }
+  50% { opacity: 0.6; }
+  100% { transform: translateY(-100vh) rotate(360deg); opacity: 0.3; }
+}
