@@ -2,21 +2,21 @@ import React, { useState } from "react";
 import Footer from "./Footer";
 
 // Import placeholder food images (replace with your actual images)
-import img1 from "./pics/chock.jpg";
-import img2 from "./pics/chock.jpg";
-import img3 from "./pics/chock.jpg";
-import img4 from "./pics/chock.jpg";
-import img5 from "./pics/chock.jpg";
-import img6 from "./pics/chock.jpg";
-import img7 from "./pics/chock.jpg";
-import img8 from "./pics/chock.jpg";
-import img9 from "./pics/chock.jpg";
-import img10 from "./pics/chock.jpg";
-import img11 from "./pics/chock.jpg";
-import img12 from "./pics/chock.jpg";
-import img13 from "./pics/chock.jpg";
-import img14 from "./pics/chock.jpg";
-import img15 from "./pics/chock.jpg";
+import img1 from "./picsRec/Pizza.jpg";
+import img2 from "./picsRec/pas.jpg";
+import img3 from "./picsRec/cc.jpg";
+import img4 from "./picsRec/Pbm.jpg";
+import img5 from "./picsRec/ms.jpg";
+import img6 from "./picsRec/momos.jpg";
+import img7 from "./picsRec/b.jpg";
+import img8 from "./picsRec/cb.jpg";
+import img9 from "./picsRec/brgr.jpg";
+import img10 from "./picsRec/samosa.jpg";
+import img11 from "./picsRec/fs.jpg";
+import img12 from "./picsRec/is.jpg";
+import img13 from "./picsRec/ap.jpg";
+import img14 from "./picsRec/f.jpg";
+import img15 from "./picsRec/g.jpg";
 
 const Recipes = () => {
   const [expandedRecipe, setExpandedRecipe] = useState(null);

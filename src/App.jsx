@@ -14,6 +14,7 @@ import About from './Components/About.jsx';
 import Contact from './Components/Contact.jsx';
 import SignUp from './Components/SignUp.jsx';
 import Login from './Components/Login.jsx'; // ✅ Import Login page
+import AdminDashboard from "./Components/AdminDashboard";
 
 function App() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -45,7 +46,11 @@ function App() {
         <Route path="/about" element={<About searchQuery={searchQuery} />} />
         <Route path="/contact" element={<Contact searchQuery={searchQuery} />} />
 
+        {/*Admin Login*/}
+        <Route path="/admin" element={<AdminDashboard />} />
+
         {/* Auth Pages */}
+
         <Route path="/signup" element={<SignUp />} />
         <Route path="/login" element={<Login />} /> {/* ✅ Added Login Route */}
       </Routes>

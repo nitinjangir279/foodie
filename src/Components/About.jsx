@@ -8,7 +8,7 @@ const About = () => {
       {/* Header Section */}
       <div className="text-center px-4 mb-12">
         <h1 className="text-5xl font-extrabold text-purple-700 drop-shadow-lg mb-3">
-          About MakeYourFood 🍽️
+          About - Foodie 🍽️
         </h1>
         <p className="text-orange-600 text-lg font-semibold">
           “Cooking is not just about recipes, it's about creating memories.” – Nitin Jangir

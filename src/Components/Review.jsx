@@ -1,29 +1,36 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { FaStar } from "react-icons/fa";
+import emailjs from "emailjs-com";
 
 const Review = () => {
-    
   // ---------- Review Data ----------
-  const [reviews, setReviews] = useState([
-    {
-      name: "Amit Sharma",
-      rating: 5,
-      comment: "Amazing experience! The food was absolutely delicious 😋",
-      date: "2025-09-20",
-    },
-    {
-      name: "Priya Verma",
-      rating: 4,
-      comment: "Great taste and wonderful service. Highly recommend!",
-      date: "2025-09-18",
-    },
-  ]);
+  const [reviews, setReviews] = useState(() => {
+    const savedReviews = localStorage.getItem("reviews");
+    return savedReviews ? JSON.parse(savedReviews) : [
+      {
+        name: "Amit Sharma",
+        rating: 5,
+        comment: "Amazing experience! The food was absolutely delicious 😋",
+        date: "2025-09-20",
+      },
+      {
+        name: "Priya Verma",
+        rating: 4,
+        comment: "Great taste and wonderful service. Highly recommend!",
+        date: "2025-09-18",
+      },
+    ];
+  });
 
   const [form, setForm] = useState({ name: "", rating: 0, comment: "" });
 
-  // ---------- Recipe Request Modal ----------
   const [showModal, setShowModal] = useState(false);
   const [recipeRequest, setRecipeRequest] = useState({ name: "", email: "", recipe: "" });
+
+  // ---------- Save to Local Storage ----------
+  useEffect(() => {
+    localStorage.setItem("reviews", JSON.stringify(reviews));
+  }, [reviews]);
 
   // ---------- Handle Review Submit ----------
   const handleReviewSubmit = (e) => {
@@ -32,15 +39,55 @@ const Review = () => {
       alert("⚠️ Please fill all fields and select a rating!");
       return;
     }
+
     const newReview = {
       ...form,
       date: new Date().toISOString().split("T")[0],
     };
-    setReviews([newReview, ...reviews]);
+
+    // 1️⃣ Add to local state + localStorage
+    const updatedReviews = [newReview, ...reviews];
+    setReviews(updatedReviews);
+
+    // 2️⃣ Send to Email
+    sendReviewToEmail(newReview);
+
+    // 3️⃣ Reset form
     setForm({ name: "", rating: 0, comment: "" });
   };
 
-  // ---------- Handle Recipe Request Submit ----------
+  // ---------- EmailJS Function ----------
+  const sendReviewToEmail = (review) => {
+    const templateParams = {
+      name: review.name,
+      rating: review.rating,
+      comment: review.comment,
+      date: review.date,
+      to_email: "jangirji279@gmail.com",
+    };
+
+    emailjs
+      .send(
+        "service_nxa4fur", // Replace this
+        "template_kul9cm9", // Replace this
+        templateParams,
+        "PXyasPl-N9mwiT_8x"   // Replace this
+      )
+      .then(() => {
+  alert("✅ Thank you! Your review has been submitted and emailed successfully.");
+})
+
+      .then(
+        () => {
+          console.log("✅ Review sent to email!");
+        },
+        (error) => {
+          console.error("❌ Failed to send email:", error);
+        }
+      );
+  };
+
+  // ---------- Handle Recipe Request ----------
   const handleRecipeRequest = (e) => {
     e.preventDefault();
     if (!recipeRequest.name || !recipeRequest.email || !recipeRequest.recipe) {
@@ -63,7 +110,6 @@ const Review = () => {
         <div className="bg-white shadow-lg rounded-2xl p-6 mb-10">
           <h2 className="text-2xl font-bold text-gray-800 mb-4">Leave a Review 📝</h2>
           <form onSubmit={handleReviewSubmit} className="space-y-4">
-            {/* Name Input */}
             <input
               type="text"
               placeholder="Your Name"
@@ -72,7 +118,6 @@ const Review = () => {
               className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-orange-400"
             />
 
-            {/* Rating */}
             <div className="flex items-center space-x-2">
               <span className="font-semibold">Rating:</span>
               {[1, 2, 3, 4, 5].map((star) => (
@@ -86,7 +131,6 @@ const Review = () => {
               ))}
             </div>
 
-            {/* Comment */}
             <textarea
               placeholder="Write your review..."
               value={form.comment}
@@ -102,7 +146,6 @@ const Review = () => {
                 Submit Review
               </button>
 
-              {/* Request a Recipe Button */}
               <button
                 type="button"
                 onClick={() => setShowModal(true)}

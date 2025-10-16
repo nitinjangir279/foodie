@@ -4,10 +4,8 @@ import Footer from "./Footer";
 // Placeholder images
 import resto1Img from "./RestaurantsPics/theChocolate.jpg";
 import resto2Img from "./RestaurantsPics/barbeque.jpg";
-
-import resto3Img from "./RestaurantsPics/biryaniBlues.jpg"
-
-import resto4Img from "./RestaurantsPics/pizzaHut.jpg"
+import resto3Img from "./RestaurantsPics/biryaniBlues.jpg";
+import resto4Img from "./RestaurantsPics/pizzaHut.jpg";
 
 const Restaurants = () => {
   const restaurants = [
@@ -63,14 +61,17 @@ const Restaurants = () => {
             className="flex flex-col md:flex-row items-center bg-gradient-to-r from-orange-100 via-pink-50 to-yellow-50 
                        rounded-xl shadow-md hover:shadow-lg hover:scale-[1.02] transition-all duration-300 
                        overflow-hidden border border-orange-100"
-            style={{ height: "160px" }} // Keep compact height
+            style={{ height: "160px" }}
           >
             {/* Restaurant Image */}
-            <div className="md:w-1/3 w-full h-full">
+            <div
+              className="md:w-1/3 w-full h-full cursor-pointer"
+              onClick={() => setSelectedResto(resto)}
+            >
               <img
                 src={resto.img}
                 alt={resto.name}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
               />
             </div>
 
@@ -86,7 +87,6 @@ const Restaurants = () => {
                 </p>
               </div>
 
-              {/* Buttons */}
               <div className="flex items-center gap-3 mt-3">
                 <button
                   onClick={() => setSelectedResto(resto)}
@@ -95,15 +95,6 @@ const Restaurants = () => {
                 >
                   View Details
                 </button>
-                <a
-                  href={resto.mapLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-3 py-1.5 text-sm bg-green-500 text-white rounded-md shadow 
-                             hover:bg-green-600 transition-all flex items-center gap-1"
-                >
-                  📍 Map
-                </a>
               </div>
             </div>
           </div>
@@ -112,28 +103,45 @@ const Restaurants = () => {
 
       {/* Modal */}
       {selectedResto && (
-        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-60 z-50">
-          <div className="bg-white rounded-2xl p-6 w-80 shadow-2xl relative border-t-4 border-orange-400">
+        <div className="fixed inset-0 flex items-center justify-center z-50">
+          {/* Blurred Background */}
+          <div
+            className="absolute inset-0 bg-black bg-opacity-50 backdrop-blur-sm"
+            onClick={() => setSelectedResto(null)}
+          ></div>
+
+          {/* Modal Card */}
+          <div className="relative bg-white rounded-3xl shadow-2xl max-w-md w-11/12 p-6 z-10 transform scale-95 animate-modalOpen transition-all">
             <h2 className="text-2xl font-bold text-center mb-4 text-orange-600">
               {selectedResto.name}
             </h2>
+            <img
+              src={selectedResto.img}
+              alt={selectedResto.name}
+              className="w-full rounded-xl mb-4 shadow-md"
+            />
             <p className="text-gray-700 mb-2 font-medium">
               <strong>Location:</strong> {selectedResto.location}
             </p>
             <p className="text-gray-700 mb-4 font-medium">
               <strong>Popular Items:</strong> {selectedResto.popularItems.join(", ")}
             </p>
-            <img
-              src={selectedResto.img}
-              alt={selectedResto.name}
-              className="w-full rounded-lg mb-4"
-            />
-            <button
-              onClick={() => setSelectedResto(null)}
-              className="absolute top-2 right-2 text-gray-600 hover:text-red-600 text-lg font-bold"
-            >
-              ✖
-            </button>
+            <div className="flex justify-between mt-4">
+              <a
+                href={selectedResto.mapLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 text-center px-4 py-2 mr-2 bg-green-500 text-white rounded-xl shadow hover:bg-green-600 transition"
+              >
+                📍 View on Map
+              </a>
+              <button
+                onClick={() => setSelectedResto(null)}
+                className="flex-1 text-center px-4 py-2 ml-2 bg-red-500 text-white rounded-xl shadow hover:bg-red-600 transition"
+              >
+                ✖ Close
+              </button>
+            </div>
           </div>
         </div>
       )}

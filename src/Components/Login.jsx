@@ -8,13 +8,33 @@ const Login = () => {
     password: "",
   });
 
+  const [message, setMessage] = useState("");
+
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    alert(`Welcome back, ${formData.username} 😍`);
+
+    // Get saved user credentials from localStorage
+    const savedUser = JSON.parse(localStorage.getItem("userData"));
+
+    if (!savedUser) {
+      setMessage("⚠️ No account found! Please sign up first.");
+      return;
+    }
+
+    // Check if username and password match
+    if (
+      formData.username === savedUser.name &&
+      formData.password === savedUser.password
+    ) {
+      localStorage.setItem("loggedInUser", JSON.stringify(formData.username));
+      setMessage(`✅ Welcome back, ${formData.username}! You can now post reviews.`);
+    } else {
+      setMessage("❌ Invalid username or password. Please try again.");
+    }
   };
 
   return (
@@ -25,14 +45,13 @@ const Login = () => {
         transition={{ duration: 0.8 }}
         className="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-md relative overflow-hidden"
       >
-        {/* Background Animation */}
+        {/* Animated Background */}
         <motion.div
           className="absolute inset-0 bg-gradient-to-r from-pink-300 via-orange-200 to-purple-300 opacity-30"
           animate={{ scale: [1, 1.05, 1] }}
           transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
         ></motion.div>
 
-        {/* Title */}
         <motion.h2
           className="text-3xl font-extrabold text-center mb-6 relative z-10 text-purple-700"
           initial={{ opacity: 0 }}
@@ -42,7 +61,6 @@ const Login = () => {
           🔐 Login to <span className="text-orange-600">Foodie</span>
         </motion.h2>
 
-        {/* Form */}
         <form
           onSubmit={handleSubmit}
           className="relative z-10 flex flex-col gap-5"
@@ -85,7 +103,6 @@ const Login = () => {
             />
           </motion.div>
 
-          {/* Button */}
           <motion.button
             type="submit"
             whileHover={{ scale: 1.05 }}
@@ -96,7 +113,11 @@ const Login = () => {
           </motion.button>
         </form>
 
-        {/* Bottom Links */}
+        {/* Message display */}
+        {message && (
+          <p className="text-center mt-4 font-semibold text-gray-700">{message}</p>
+        )}
+
         <motion.p
           className="mt-6 text-center text-gray-600 relative z-10"
           initial={{ opacity: 0 }}
@@ -104,7 +125,10 @@ const Login = () => {
           transition={{ delay: 0.7, duration: 1 }}
         >
           Don’t have an account?{" "}
-          <a href="/signup" className="text-pink-600 font-semibold hover:underline">
+          <a
+            href="/signup"
+            className="text-pink-600 font-semibold hover:underline"
+          >
             Sign Up
           </a>
         </motion.p>

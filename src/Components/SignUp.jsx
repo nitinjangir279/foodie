@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { FaUserAlt, FaEnvelope, FaLock } from "react-icons/fa";
 import { motion } from "framer-motion"; // For animations
-import food1 from "./pics/about.jpg"; // floating food icons
-import food2 from "./pics/about.jpg";
+// import food1 from "./pics/about.jpg"; // floating food icons
+// import food2 from "./pics/about.jpg";
 
 const SignUp = () => {
   const [formData, setFormData] = useState({
@@ -11,27 +11,29 @@ const SignUp = () => {
     password: "",
   });
 
+  
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    alert(`Sign Up Success! Welcome, ${formData.name}`);
-  };
+const handleSubmit = (e) => {
+  e.preventDefault();
+  localStorage.setItem("userData", JSON.stringify(formData));
+  alert(`Sign Up Success! Welcome, ${formData.name}`);
+};
 
   return (
     <div className="relative min-h-screen bg-gradient-to-r from-pink-100 via-orange-100 to-purple-100 flex items-center justify-center overflow-hidden">
       
       {/* Floating Food Icons */}
       <motion.img
-        src={food1}
+        // src={food1}
         className="absolute w-16 h-16 top-10 left-10"
         animate={{ y: [0, 20, 0] }}
         transition={{ duration: 4, repeat: Infinity }}
       />
       <motion.img
-        src={food2}
+        // src={food2}
         className="absolute w-20 h-20 bottom-20 right-20"
         animate={{ y: [0, -20, 0] }}
         transition={{ duration: 5, repeat: Infinity }}
